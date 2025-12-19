@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Janeiro Branco - Hospital Municipal de Cuiabá: Psicologia Assistencial</title>
+<script>
+// Inventário de Cuidado Emocional – Janeiro Branco (reflexivo, não diagnóstico)
+const perguntas = [
+  "Tenho conseguido perceber e nomear o que estou sentindo emocionalmente.",
+  "Tenho me sentido emocionalmente sobrecarregado(a) no dia a dia.",
+  "Consigo lidar de forma saudável com emoções difíceis.",
+  "Minha rotina tem respeitado meus limites físicos e emocionais.",
+  "Tenho conseguido descansar e me recuperar das exigências diárias.",
+  "Sinto que posso pedir ajuda quando preciso.",
+  "Tenho alguém com quem posso conversar de forma segura.",
+  "Costumo me cobrar mais do que consigo sustentar.",
+  "Consigo reservar momentos para cuidar de mim.",
+  "Tenho me tratado com compreensão quando erro ou me sinto mal.",
+  "Sinto que minhas emoções são importantes e merecem atenção.",
+  "Percebo sinais do meu corpo quando algo não vai bem.",
+  "Consigo equilibrar responsabilidades e vida pessoal.",
+  "Tenho sentido mais tensão emocional do que gostaria.",
+  "Reconheço quando preciso desacelerar.",
+  "Consigo expressar meus sentimentos de forma respeitosa.",
+  "Tenho buscado formas saudáveis de aliviar o estresse.",
+  "Sinto que minha saúde emocional influencia minha saúde geral.",
+  "Tenho refletido sobre como estou vivendo este momento da minha vida.",
+  "Sinto que posso cuidar melhor da minha saúde emocional.",
+];
+
+const opcoes = [
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+  ["Nunca", "Raramente", "Às vezes", "Frequentemente"],
+];
+</script>
+<style>
+:root{
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --accent:#00acc1;
+  --text:#263238;
+  --muted:#607d8b;
+  --warn:#ffb300;
+  --ok:#2e7d32;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu; background: var(--bg); color: var(--text);} 
+.container{max-width:980px;margin:24px auto;padding:16px;} 
+.card{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,.08);} 
+.header h1{font-size:1.2rem;margin:0;color:#37474f;} 
+.header h2{font-size:2rem;margin:0;color:var(--accent);} 
+.header h3{font-size:1.2rem;margin:0;color:var(--muted);} 
+.subtitle{font-size:.95rem;color:var(--muted);margin-bottom:16px;font-style:italic;} 
+.progress{margin:12px 0 20px;font-weight:600;color:var(--muted);} 
+form{display:grid;gap:16px;} 
+fieldset{border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:14px;} 
+legend{font-weight:600;} 
+.options{display:grid;gap:8px;margin-top:8px;} 
+label.option{display:flex;gap:10px;align-items:flex-start;background:rgba(0,172,193,.08);border-radius:12px;padding:10px;cursor:pointer;} 
+label.option:hover{background:rgba(0,172,193,.15);} 
+input[type="radio"]{margin-top:4px;} 
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;} 
+button{border:none;border-radius:12px;padding:12px 18px;font-weight:600;cursor:pointer;} 
+button.primary{background:var(--accent);color:#fff;} 
+button.warn{background:#ccc;} 
+.result{display:none;margin-top:18px;border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:16px;} 
+.result.visible{display:block;} 
+.score{font-weight:800;font-size:1.1rem;} 
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;margin-left:6px;} 
+.badge.bom{background:#c8e6c9;color:#1b5e20;} 
+.badge.atencao{background:#fff9c4;color:#795548;} 
+.badge.cuidado{background:#ffe0b2;color:#e65100;} 
+.footer{font-size:.85rem;color:var(--muted);margin-top:18px;} 
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <h1>Hospital Municipal de Cuiabá – Psicologia Assistencial</h1>
+      <h2>Janeiro Branco</h2>
+      <h3>Cuidar da mente é cuidar da vida</h3>
+    </div>
+
+    <p class="subtitle">Inventário de reflexão sobre saúde emocional. Não possui finalidade diagnóstica.</p>
+    <p>Responda considerando como você tem se sentido nas últimas semanas.</p>
+
+    <div class="progress" id="progress">Respondido 0 de 20</div>
+
+    <form id="form">
+      <div class="actions">
+        <button type="submit" class="primary">Ver resultado</button>
+        <button type="reset" class="warn">Limpar</button>
+      </div>
+    </form>
+
+    <div id="result" class="result"></div>
+
+    <p class="footer">Este instrumento tem caráter educativo e reflexivo. Em caso de sofrimento emocional persistente, procure um profissional de saúde.</p>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('form');
+const resultBox = document.getElementById('result');
+const progress = document.getElementById('progress');
+
+perguntas.forEach((pergunta, i) => {
+  const fs = document.createElement('fieldset');
+  const lg = document.createElement('legend');
+  lg.textContent = `${i+1}. ${pergunta}`;
+  fs.appendChild(lg);
+
+  const opts = document.createElement('div');
+  opts.className = 'options';
+
+  opcoes[i].forEach((txt, j) => {
+    const label = document.createElement('label');
+    label.className = 'option';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'q'+(i+1);
+    input.value = j;
+    const span = document.createElement('span');
+    span.textContent = txt;
+    label.appendChild(input);
+    label.appendChild(span);
+    opts.appendChild(label);
+  });
+
+  fs.appendChild(opts);
+  form.insertBefore(fs, form.querySelector('.actions'));
+});
+
+form.addEventListener('change', () => {
+  const answered = new Set([...form.elements].filter(e => e.type==='radio' && e.checked).map(e => e.name));
+  progress.textContent = `Respondido ${answered.size} de ${perguntas.length}`;
+});
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const data = new FormData(form);
+  let total = 0;
+  for (let i=1;i<=perguntas.length;i++) total += parseInt(data.get('q'+i));
+
+  let faixa='', badge='', msg='';
+  if (total <= 20) { faixa='Bom equilíbrio emocional'; badge='bom'; msg='Você demonstra bons recursos de autocuidado emocional. Continue atento(a) aos seus limites.'; }
+  else if (total <= 40) { faixa='Atenção aos sinais emocionais'; badge='atencao'; msg='Alguns sinais indicam sobrecarga emocional. Conversar e buscar apoio pode ajudar.'; }
+  else { faixa='Momento de maior cuidado emocional'; badge='cuidado'; msg='Este pode ser um bom momento para olhar com mais carinho para sua saúde emocional e buscar suporte profissional.'; }
+
+  resultBox.innerHTML = `<div class="score">Resultado: <span class="badge ${badge}">${faixa}</span></div><p>${msg}</p>`;
+  resultBox.classList.add('visible');
+});
+</script>
+</body>
+</html>
